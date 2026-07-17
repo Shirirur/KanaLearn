@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<title>かな — Apprends les Kana</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101b2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kana">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ai-1:#101b2c;
+    --ai-2:#1c3252;
+    --ai-3:#2b4a72;
+    --paper:#ece2c8;
+    --paper-2:#e2d5b3;
+    --ink:#241f1a;
+    --ink-soft:#4b433a;
+    --shuniku:#bc3b26;
+    --shuniku-dark:#8f2c1c;
+    --gold:#b99553;
+    --cream:#f4ecd8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    background:
+      radial-gradient(ellipse at 20% -10%, var(--ai-3) 0%, transparent 55%),
+      radial-gradient(ellipse at 100% 110%, var(--ai-2) 0%, transparent 50%),
+      var(--ai-1);
+    color:var(--cream);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .app{ width:100%; max-width:440px; }
+
+  .screen{ display:none; animation: fadeUp .5s ease both; }
+  .screen.active{ display:block; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Header brand ---------- */
+  .brand{ text-align:center; margin: 6px 0 28px; }
+  .brand-mark{
+    font-family:'Shippori Mincho', serif;
+    font-weight:800;
+    font-size: clamp(40px, 12vw, 54px);
+    letter-spacing:.08em;
+    color:var(--cream);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-dot{
+    width:.32em; height:.32em;
+    background:var(--shuniku);
+    border-radius:50%;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.15);
+    transform: translateY(-.28em);
+  }
+  .brand-sub{
+    margin-top:6px;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+  }
+
+  /* ---------- Selection screen ---------- */
+  .section-label{
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); margin: 0 4px 12px; font-weight:700;
+  }
+  .stamp-row{
+    display:grid; grid-template-columns: repeat(3,1fr);
+    gap:10px; margin-bottom:26px;
+  }
+  .stamp{
+    position:relative;
+    aspect-ratio: 1 / 1.08;
+    border-radius:14px;
+    background: linear-gradient(160deg, var(--paper), var(--paper-2));
+    border:2px solid rgba(36,31,26,.15);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px;
+    cursor:pointer;
+    color:var(--ink);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    -webkit-user-select:none; user-select:none;
+  }
+  .stamp:active{ transform:scale(.96); }
+  .stamp .glyph{
+    font-family:'Shippori Mincho', serif; font-weight:700;
+    font-size: clamp(26px, 8vw, 34px); color:var(--shuniku-dark);
+    border:2.5px solid var(--shuniku-dark);
+    width:1.5em; height:1.5em; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    opacity:.88;
+  }
+  .stamp .label{ font-size:12.5px; font-weight:700; letter-spacing:.02em; }
+  .stamp.selected{
+    border-color: var(--shuniku);
+    box-shadow: 0 0 0 3px rgba(188,59,38,.28), 0 10px 20px -8px rgba(0,0,0,.5);
+    transform: translateY(-2px);
+  }
+  .stamp.selected .glyph{ color:var(--shuniku); border-color:var(--shuniku); opacity:1; }
+
+  .toggle-row{
+    display:flex; align-items:flex-start; gap:12px;
+    background: rgba(244,236,216,.06);
+    border:1px solid rgba(244,236,216,.14);
+    border-radius:12px; padding:14px; margin-bottom:26px;
+  }
+  .toggle-row input{ margin-top:3px; width:18px; height:18px; accent-color:var(--shuniku); flex:none; }
+  .toggle-row .t-title{ font-weight:700; font-size:14px; color:var(--cream); }
+  .toggle-row .t-desc{ font-size:12.5px; color:#c9bfa8; margin-top:2px; line-height:1.4; }
+  .toggle-row label{ cursor:pointer; }
+
+  .btn-main{
+    width:100%; border:none; border-radius:12px;
+    padding:16px; font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:900; font-size:16px; letter-spacing:.04em;
+    background: linear-gradient(160deg, var(--shuniku), var(--shuniku-dark));
+    color:var(--cream);
+    box-shadow: 0 10px 24px -10px rgba(188,59,38,.7);
+    cursor:pointer;
+    transition: opacity .2s, transform .15s;
+  }
+  .btn-main:disabled{ opacity:.35; box-shadow:none; cursor:not-allowed; }
+  .btn-main:active:not(:disabled){ transform:scale(.98); }
+
+  /* ---------- Quiz screen ---------- */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px; gap:10px;
+  }
+  .back-btn{
+    background:none; border:1px solid rgba(244,236,216,.25);
+    color:var(--cream); border-radius:20px; padding:8px 14px;
+    font-family:'Zen Kaku Gothic New'; font-size:13px; font-weight:700;
+    cursor:pointer;
+  }
+  .stats{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; color:var(--gold);
+    text-align:right; line-height:1.5;
+  }
+  .stats b{ color:var(--cream); }
+
+  .card-wrap{ display:flex; justify-content:center; margin: 6px 0 20px; }
+  .kana-box{
+    position:relative;
+    width: min(58vw, 240px);
+    height: min(58vw, 240px);
+    background: linear-gradient(155deg, var(--paper), var(--paper-2));
+    border-radius:16px;
+    border:2px solid rgba(36,31,26,.2);
+    box-shadow: 0 20px 40px -18px rgba(0,0,0,.55);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .kana-box::before, .kana-box::after{ content:""; position:absolute; opacity:.28; }
+  .kana-box::before{ /* vertical guide */
+    left:50%; top:10%; bottom:10%; width:0;
+    border-left: 1.5px dashed var(--ink-soft);
+  }
+  .kana-box::after{ /* horizontal guide */
+    top:50%; left:10%; right:10%; height:0;
+    border-top: 1.5px dashed var(--ink-soft);
+  }
+  .type-tag{
+    position:absolute; top:8px; left:8px;
+    font-family:'Shippori Mincho', serif; font-weight:700;
+    font-size:12px; color:var(--ink-soft);
+    background: rgba(255,255,255,.4);
+    border:1px solid rgba(36,31,26,.2);
+    width:20px; height:20px; border-radius:5px;
+    display:flex; align-items:center; justify-content:center;
+    z-index:2;
+  }
+  .kana-char{
+    font-family:'Shippori Mincho', serif; font-weight:700;
+    font-size: min(22vw, 96px);
+    color:var(--ink);
+    position:relative; z-index:1;
+    line-height:1;
+  }
+  .stamp-overlay{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    pointer-events:none; z-index:3;
+  }
+  .stamp-mark{
+    font-family:'Shippori Mincho', serif; font-weight:800;
+    font-size: min(30vw, 130px);
+    opacity:0;
+    border-radius:50%;
+    width:1.1em; height:1.1em;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .stamp-mark.correct{ color:var(--shuniku); border:.06em solid var(--shuniku); }
+  .stamp-mark.wrong{ color:var(--ink-soft); border:.06em solid var(--ink-soft); }
+  .stamp-mark.show{ animation: stampIn .38s cubic-bezier(.2,1.4,.4,1) forwards; }
+  @keyframes stampIn{
+    0%{ opacity:0; transform: scale(2.6) rotate(-18deg); }
+    70%{ opacity:.95; }
+    100%{ opacity:.92; transform: scale(1) rotate(-9deg); }
+  }
+
+  .answer-row{ display:flex; gap:8px; margin-bottom:10px; }
+  .answer-row input{
+    flex:1; min-width:0;
+    background: rgba(244,236,216,.08);
+    border:1.5px solid rgba(244,236,216,.28);
+    border-radius:12px; padding:14px 16px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:18px; color:var(--cream);
+    outline:none;
+  }
+  .answer-row input:focus{ border-color:var(--shuniku); }
+  .answer-row input::placeholder{ color:#8b8270; }
+  .answer-row button{
+    flex:none; border:none; border-radius:12px; padding:0 20px;
+    background: linear-gradient(160deg, var(--shuniku), var(--shuniku-dark));
+    color:var(--cream); font-weight:900; font-size:15px;
+    cursor:pointer;
+  }
+  .answer-row button:active{ transform:scale(.97); }
+
+  .feedback{
+    min-height:44px;
+    font-size:14px; color:#d8cfb8; line-height:1.5;
+    text-align:center; margin-top:4px;
+  }
+  .feedback b{ color:var(--gold); font-family:'JetBrains Mono', monospace; font-size:16px; }
+  .feedback .continue-btn{
+    display:inline-block; margin-top:8px;
+    background:none; border:1.5px solid var(--gold); color:var(--gold);
+    padding:8px 18px; border-radius:20px; font-weight:700; font-size:13px;
+    cursor:pointer;
+  }
+
+  .empty-note{ text-align:center; color:#c9bfa8; font-size:13px; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SELECTION SCREEN ===================== -->
+  <div class="screen active" id="screen-select">
+    <div class="brand">
+      <div class="brand-mark">かな<span class="brand-dot"></span></div>
+      <div class="brand-sub">Hiragana &amp; Katakana</div>
+    </div>
+
+    <div class="section-label">Choisis ton alphabet</div>
+    <div class="stamp-row">
+      <div class="stamp" data-set="hiragana">
+        <div class="glyph">平</div>
+        <div class="label">Hiragana</div>
+      </div>
+      <div class="stamp" data-set="katakana">
+        <div class="glyph">片</div>
+        <div class="label">Katakana</div>
+      </div>
+      <div class="stamp" data-set="both">
+        <div class="glyph">両</div>
+        <div class="label">Les deux</div>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <input type="checkbox" id="derived-toggle" checked>
+      <label for="derived-toggle">
+        <div class="t-title">Inclure sons dérivés &amp; combinaisons</div>
+        <div class="t-desc">Dakuten/handakuten (が ざ ぱ…) et combinaisons ゃゅょ (きゃ しゅ ちょ…). Décoche pour rester sur les 46 caractères de base.</div>
+      </label>
+    </div>
+
+    <button class="btn-main" id="start-btn" disabled>始める — Commencer</button>
+  </div>
+
+  <!-- ===================== QUIZ SCREEN ===================== -->
+  <div class="screen" id="screen-quiz">
+    <div class="topbar">
+      <button class="back-btn" id="back-btn">← Retour</button>
+      <div class="stats">
+        <b id="stat-score">0</b>/<span id="stat-total">0</span> réussis<br>
+        Série <b id="stat-streak">0</b> · <span id="stat-acc">0%</span>
+      </div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="kana-box">
+        <div class="type-tag" id="type-tag">平</div>
+        <div class="kana-char" id="kana-char">あ</div>
+        <div class="stamp-overlay"><div class="stamp-mark" id="stamp-mark"></div></div>
+      </div>
+    </div>
+
+    <div class="answer-row">
+      <input type="text" id="answer-input" placeholder="romaji…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
+      <button id="submit-btn">Valider</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // ---------- Data ----------
+  const KANA = [
+    {h:'あ',k:'ア',r:'a',g:'basic'},{h:'い',k:'イ',r:'i',g:'basic'},{h:'う',k:'ウ',r:'u',g:'basic'},
+    {h:'え',k:'エ',r:'e',g:'basic'},{h:'お',k:'オ',r:'o',g:'basic'},
+    {h:'か',k:'カ',r:'ka',g:'basic'},{h:'き',k:'キ',r:'ki',g:'basic'},{h:'く',k:'ク',r:'ku',g:'basic'},
+    {h:'け',k:'ケ',r:'ke',g:'basic'},{h:'こ',k:'コ',r:'ko',g:'basic'},
+    {h:'さ',k:'サ',r:'sa',g:'basic'},{h:'し',k:'シ',r:'shi',g:'basic'},{h:'す',k:'ス',r:'su',g:'basic'},
+    {h:'せ',k:'セ',r:'se',g:'basic'},{h:'そ',k:'ソ',r:'so',g:'basic'},
+    {h:'た',k:'タ',r:'ta',g:'basic'},{h:'ち',k:'チ',r:'chi',g:'basic'},{h:'つ',k:'ツ',r:'tsu',g:'basic'},
+    {h:'て',k:'テ',r:'te',g:'basic'},{h:'と',k:'ト',r:'to',g:'basic'},
+    {h:'な',k:'ナ',r:'na',g:'basic'},{h:'に',k:'ニ',r:'ni',g:'basic'},{h:'ぬ',k:'ヌ',r:'nu',g:'basic'},
+    {h:'ね',k:'ネ',r:'ne',g:'basic'},{h:'の',k:'ノ',r:'no',g:'basic'},
+    {h:'は',k:'ハ',r:'ha',g:'basic'},{h:'ひ',k:'ヒ',r:'hi',g:'basic'},{h:'ふ',k:'フ',r:'fu',g:'basic'},
+    {h:'へ',k:'ヘ',r:'he',g:'basic'},{h:'ほ',k:'ホ',r:'ho',g:'basic'},
+    {h:'ま',k:'マ',r:'ma',g:'basic'},{h:'み',k:'ミ',r:'mi',g:'basic'},{h:'む',k:'ム',r:'mu',g:'basic'},
+    {h:'め',k:'メ',r:'me',g:'basic'},{h:'も',k:'モ',r:'mo',g:'basic'},
+    {h:'や',k:'ヤ',r:'ya',g:'basic'},{h:'ゆ',k:'ユ',r:'yu',g:'basic'},{h:'よ',k:'ヨ',r:'yo',g:'basic'},
+    {h:'ら',k:'ラ',r:'ra',g:'basic'},{h:'り',k:'リ',r:'ri',g:'basic'},{h:'る',k:'ル',r:'ru',g:'basic'},
+    {h:'れ',k:'レ',r:'re',g:'basic'},{h:'ろ',k:'ロ',r:'ro',g:'basic'},
+    {h:'わ',k:'ワ',r:'wa',g:'basic'},{h:'を',k:'ヲ',r:'wo',g:'basic'},{h:'ん',k:'ン',r:'n',g:'basic'},
+    {h:'が',k:'ガ',r:'ga',g:'dakuten'},{h:'ぎ',k:'ギ',r:'gi',g:'dakuten'},{h:'ぐ',k:'グ',r:'gu',g:'dakuten'},
+    {h:'げ',k:'ゲ',r:'ge',g:'dakuten'},{h:'ご',k:'ゴ',r:'go',g:'dakuten'},
+    {h:'ざ',k:'ザ',r:'za',g:'dakuten'},{h:'じ',k:'ジ',r:'ji',g:'dakuten'},{h:'ず',k:'ズ',r:'zu',g:'dakuten'},
+    {h:'ぜ',k:'ゼ',r:'ze',g:'dakuten'},{h:'ぞ',k:'ゾ',r:'zo',g:'dakuten'},
+    {h:'だ',k:'ダ',r:'da',g:'dakuten'},{h:'ぢ',k:'ヂ',r:'ji',g:'dakuten'},{h:'づ',k:'ヅ',r:'zu',g:'dakuten'},
+    {h:'で',k:'デ',r:'de',g:'dakuten'},{h:'ど',k:'ド',r:'do',g:'dakuten'},
+    {h:'ば',k:'バ',r:'ba',g:'dakuten'},{h:'び',k:'ビ',r:'bi',g:'dakuten'},{h:'ぶ',k:'ブ',r:'bu',g:'dakuten'},
+    {h:'べ',k:'ベ',r:'be',g:'dakuten'},{h:'ぼ',k:'ボ',r:'bo',g:'dakuten'},
+    {h:'ぱ',k:'パ',r:'pa',g:'dakuten'},{h:'ぴ',k:'ピ',r:'pi',g:'dakuten'},{h:'ぷ',k:'プ',r:'pu',g:'dakuten'},
+    {h:'ぺ',k:'ペ',r:'pe',g:'dakuten'},{h:'ぽ',k:'ポ',r:'po',g:'dakuten'},
+    {h:'きゃ',k:'キャ',r:'kya',g:'yoon'},{h:'きゅ',k:'キュ',r:'kyu',g:'yoon'},{h:'きょ',k:'キョ',r:'kyo',g:'yoon'},
+    {h:'しゃ',k:'シャ',r:'sha',g:'yoon'},{h:'しゅ',k:'シュ',r:'shu',g:'yoon'},{h:'しょ',k:'ショ',r:'sho',g:'yoon'},
+    {h:'ちゃ',k:'チャ',r:'cha',g:'yoon'},{h:'ちゅ',k:'チュ',r:'chu',g:'yoon'},{h:'ちょ',k:'チョ',r:'cho',g:'yoon'},
+    {h:'にゃ',k:'ニャ',r:'nya',g:'yoon'},{h:'にゅ',k:'ニュ',r:'nyu',g:'yoon'},{h:'にょ',k:'ニョ',r:'nyo',g:'yoon'},
+    {h:'ひゃ',k:'ヒャ',r:'hya',g:'yoon'},{h:'ひゅ',k:'ヒュ',r:'hyu',g:'yoon'},{h:'ひょ',k:'ヒョ',r:'hyo',g:'yoon'},
+    {h:'みゃ',k:'ミャ',r:'mya',g:'yoon'},{h:'みゅ',k:'ミュ',r:'myu',g:'yoon'},{h:'みょ',k:'ミョ',r:'myo',g:'yoon'},
+    {h:'りゃ',k:'リャ',r:'rya',g:'yoon'},{h:'りゅ',k:'リュ',r:'ryu',g:'yoon'},{h:'りょ',k:'リョ',r:'ryo',g:'yoon'},
+    {h:'ぎゃ',k:'ギャ',r:'gya',g:'yoon'},{h:'ぎゅ',k:'ギュ',r:'gyu',g:'yoon'},{h:'ぎょ',k:'ギョ',r:'gyo',g:'yoon'},
+    {h:'じゃ',k:'ジャ',r:'ja',g:'yoon'},{h:'じゅ',k:'ジュ',r:'ju',g:'yoon'},{h:'じょ',k:'ジョ',r:'jo',g:'yoon'},
+    {h:'びゃ',k:'ビャ',r:'bya',g:'yoon'},{h:'びゅ',k:'ビュ',r:'byu',g:'yoon'},{h:'びょ',k:'ビョ',r:'byo',g:'yoon'},
+    {h:'ぴゃ',k:'ピャ',r:'pya',g:'yoon'},{h:'ぴゅ',k:'ピュ',r:'pyu',g:'yoon'},{h:'ぴょ',k:'ピョ',r:'pyo',g:'yoon'}
+  ];
+
+  // ---------- State ----------
+  let chosenSet = null; // 'hiragana' | 'katakana' | 'both'
+  let pool = [];
+  let current = null;
+  let answered = false;
+  let score = 0, total = 0, streak = 0;
+  let recentHistory = []; // last shown "type|char" keys, to avoid near-term repeats
+
+  // ---------- Selection screen ----------
+  const stamps = document.querySelectorAll('.stamp');
+  const startBtn = document.getElementById('start-btn');
+  const derivedToggle = document.getElementById('derived-toggle');
+
+  stamps.forEach(s => s.addEventListener('click', () => {
+    stamps.forEach(x => x.classList.remove('selected'));
+    s.classList.add('selected');
+    chosenSet = s.dataset.set;
+    startBtn.disabled = false;
+  }));
+
+  startBtn.addEventListener('click', () => {
+    buildPool();
+    if(pool.length === 0){ return; }
+    score = 0; total = 0; streak = 0;
+    updateStats();
+    document.getElementById('screen-select').classList.remove('active');
+    document.getElementById('screen-quiz').classList.add('active');
+    pickNext();
+  });
+
+  document.getElementById('back-btn').addEventListener('click', () => {
+    document.getElementById('screen-quiz').classList.remove('active');
+    document.getElementById('screen-select').classList.add('active');
+  });
+
+  function buildPool(){
+    const includeDerived = derivedToggle.checked;
+    const filtered = KANA.filter(item => includeDerived || item.g === 'basic');
+    pool = [];
+    filtered.forEach(item => {
+      if(chosenSet === 'hiragana' || chosenSet === 'both'){
+        pool.push({char:item.h, romaji:item.r, type:'hiragana'});
+      }
+      if(chosenSet === 'katakana' || chosenSet === 'both'){
+        pool.push({char:item.k, romaji:item.r, type:'katakana'});
+      }
+    });
+    recentHistory = [];
+  }
+
+  // ---------- Quiz screen ----------
+  const kanaCharEl = document.getElementById('kana-char');
+  const typeTagEl = document.getElementById('type-tag');
+  const stampMarkEl = document.getElementById('stamp-mark');
+  const inputEl = document.getElementById('answer-input');
+  const submitBtn = document.getElementById('submit-btn');
+  const feedbackEl = document.getElementById('feedback');
+
+  function pickNext(){
+    answered = false;
+
+    // Ne pas retirer un sigle déjà vu récemment (fenêtre = jusqu'à 8 derniers, adaptée à la taille du pool)
+    const windowSize = Math.min(8, Math.max(0, pool.length - 1));
+    let next, tries = 0;
+    do {
+      next = pool[Math.floor(Math.random() * pool.length)];
+      tries++;
+    } while(
+      windowSize > 0 &&
+      recentHistory.includes(next.type + '|' + next.char) &&
+      tries < 50
+    );
+    current = next;
+
+    recentHistory.push(current.type + '|' + current.char);
+    if(recentHistory.length > windowSize) recentHistory.shift();
+
+    kanaCharEl.textContent = current.char;
+    typeTagEl.textContent = current.type === 'hiragana' ? '平' : '片';
+    stampMarkEl.className = 'stamp-mark';
+    stampMarkEl.textContent = '';
+    feedbackEl.innerHTML = '';
+    inputEl.value = '';
+    inputEl.disabled = false;
+    submitBtn.textContent = 'Valider';
+    inputEl.focus();
+  }
+
+  function checkAnswer(){
+    if(answered) { pickNext(); return; }
+    const val = inputEl.value.trim().toLowerCase();
+    if(val === '') return;
+    answered = true;
+    total++;
+    const isCorrect = val === current.romaji;
+
+    if(isCorrect){
+      score++; streak++;
+      stampMarkEl.classList.add('correct');
+      stampMarkEl.textContent = '◯';
+      feedbackEl.innerHTML = '';
+      inputEl.disabled = true;
+      setTimeout(pickNext, 700);
+    } else {
+      streak = 0;
+      stampMarkEl.classList.add('wrong');
+      stampMarkEl.textContent = '✕';
+      inputEl.disabled = true;
+      feedbackEl.innerHTML = 'Réponse&nbsp;: <b>' + current.romaji + '</b><br><button class="continue-btn" id="continue-btn">Continuer →</button>';
+      document.getElementById('continue-btn').addEventListener('click', pickNext);
+    }
+    requestAnimationFrame(() => stampMarkEl.classList.add('show'));
+    updateStats();
+  }
+
+  submitBtn.addEventListener('click', checkAnswer);
+  inputEl.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter'){ e.preventDefault(); checkAnswer(); }
+  });
+
+  function updateStats(){
+    document.getElementById('stat-score').textContent = score;
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-streak').textContent = streak;
+    const acc = total > 0 ? Math.round((score/total)*100) : 0;
+    document.getElementById('stat-acc').textContent = acc + '%';
+  }
+
+  // ---------- PWA: register service worker ----------
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
