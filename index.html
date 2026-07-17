@@ -250,6 +250,18 @@
     text-align:center; margin-top:4px;
   }
   .feedback b{ color:var(--gold); font-family:'JetBrains Mono', monospace; font-size:16px; }
+  .memo{
+    max-width:340px; margin: 10px auto 0;
+    font-size:13px; line-height:1.5; color:#c9bfa8;
+    background: rgba(244,236,216,.06);
+    border:1px solid rgba(244,236,216,.14);
+    border-radius:10px; padding:10px 14px;
+    text-align:left;
+  }
+  .memo .memo-label{
+    display:block; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; margin-bottom:3px;
+  }
   .feedback .continue-btn{
     display:inline-block; margin-top:8px;
     background:none; border:1.5px solid var(--gold); color:var(--gold);
@@ -347,28 +359,151 @@
     {h:'ら',k:'ラ',r:'ra',g:'basic'},{h:'り',k:'リ',r:'ri',g:'basic'},{h:'る',k:'ル',r:'ru',g:'basic'},
     {h:'れ',k:'レ',r:'re',g:'basic'},{h:'ろ',k:'ロ',r:'ro',g:'basic'},
     {h:'わ',k:'ワ',r:'wa',g:'basic'},{h:'を',k:'ヲ',r:'wo',g:'basic'},{h:'ん',k:'ン',r:'n',g:'basic'},
-    {h:'が',k:'ガ',r:'ga',g:'dakuten'},{h:'ぎ',k:'ギ',r:'gi',g:'dakuten'},{h:'ぐ',k:'グ',r:'gu',g:'dakuten'},
-    {h:'げ',k:'ゲ',r:'ge',g:'dakuten'},{h:'ご',k:'ゴ',r:'go',g:'dakuten'},
-    {h:'ざ',k:'ザ',r:'za',g:'dakuten'},{h:'じ',k:'ジ',r:'ji',g:'dakuten'},{h:'ず',k:'ズ',r:'zu',g:'dakuten'},
-    {h:'ぜ',k:'ゼ',r:'ze',g:'dakuten'},{h:'ぞ',k:'ゾ',r:'zo',g:'dakuten'},
-    {h:'だ',k:'ダ',r:'da',g:'dakuten'},{h:'ぢ',k:'ヂ',r:'ji',g:'dakuten'},{h:'づ',k:'ヅ',r:'zu',g:'dakuten'},
-    {h:'で',k:'デ',r:'de',g:'dakuten'},{h:'ど',k:'ド',r:'do',g:'dakuten'},
-    {h:'ば',k:'バ',r:'ba',g:'dakuten'},{h:'び',k:'ビ',r:'bi',g:'dakuten'},{h:'ぶ',k:'ブ',r:'bu',g:'dakuten'},
-    {h:'べ',k:'ベ',r:'be',g:'dakuten'},{h:'ぼ',k:'ボ',r:'bo',g:'dakuten'},
-    {h:'ぱ',k:'パ',r:'pa',g:'dakuten'},{h:'ぴ',k:'ピ',r:'pi',g:'dakuten'},{h:'ぷ',k:'プ',r:'pu',g:'dakuten'},
-    {h:'ぺ',k:'ペ',r:'pe',g:'dakuten'},{h:'ぽ',k:'ポ',r:'po',g:'dakuten'},
-    {h:'きゃ',k:'キャ',r:'kya',g:'yoon'},{h:'きゅ',k:'キュ',r:'kyu',g:'yoon'},{h:'きょ',k:'キョ',r:'kyo',g:'yoon'},
-    {h:'しゃ',k:'シャ',r:'sha',g:'yoon'},{h:'しゅ',k:'シュ',r:'shu',g:'yoon'},{h:'しょ',k:'ショ',r:'sho',g:'yoon'},
-    {h:'ちゃ',k:'チャ',r:'cha',g:'yoon'},{h:'ちゅ',k:'チュ',r:'chu',g:'yoon'},{h:'ちょ',k:'チョ',r:'cho',g:'yoon'},
-    {h:'にゃ',k:'ニャ',r:'nya',g:'yoon'},{h:'にゅ',k:'ニュ',r:'nyu',g:'yoon'},{h:'にょ',k:'ニョ',r:'nyo',g:'yoon'},
-    {h:'ひゃ',k:'ヒャ',r:'hya',g:'yoon'},{h:'ひゅ',k:'ヒュ',r:'hyu',g:'yoon'},{h:'ひょ',k:'ヒョ',r:'hyo',g:'yoon'},
-    {h:'みゃ',k:'ミャ',r:'mya',g:'yoon'},{h:'みゅ',k:'ミュ',r:'myu',g:'yoon'},{h:'みょ',k:'ミョ',r:'myo',g:'yoon'},
-    {h:'りゃ',k:'リャ',r:'rya',g:'yoon'},{h:'りゅ',k:'リュ',r:'ryu',g:'yoon'},{h:'りょ',k:'リョ',r:'ryo',g:'yoon'},
-    {h:'ぎゃ',k:'ギャ',r:'gya',g:'yoon'},{h:'ぎゅ',k:'ギュ',r:'gyu',g:'yoon'},{h:'ぎょ',k:'ギョ',r:'gyo',g:'yoon'},
-    {h:'じゃ',k:'ジャ',r:'ja',g:'yoon'},{h:'じゅ',k:'ジュ',r:'ju',g:'yoon'},{h:'じょ',k:'ジョ',r:'jo',g:'yoon'},
-    {h:'びゃ',k:'ビャ',r:'bya',g:'yoon'},{h:'びゅ',k:'ビュ',r:'byu',g:'yoon'},{h:'びょ',k:'ビョ',r:'byo',g:'yoon'},
-    {h:'ぴゃ',k:'ピャ',r:'pya',g:'yoon'},{h:'ぴゅ',k:'ピュ',r:'pyu',g:'yoon'},{h:'ぴょ',k:'ピョ',r:'pyo',g:'yoon'}
+    {h:'が',k:'ガ',r:'ga',g:'dakuten',base:'ka'},{h:'ぎ',k:'ギ',r:'gi',g:'dakuten',base:'ki'},{h:'ぐ',k:'グ',r:'gu',g:'dakuten',base:'ku'},
+    {h:'げ',k:'ゲ',r:'ge',g:'dakuten',base:'ke'},{h:'ご',k:'ゴ',r:'go',g:'dakuten',base:'ko'},
+    {h:'ざ',k:'ザ',r:'za',g:'dakuten',base:'sa'},{h:'じ',k:'ジ',r:'ji',g:'dakuten',base:'shi'},{h:'ず',k:'ズ',r:'zu',g:'dakuten',base:'su'},
+    {h:'ぜ',k:'ゼ',r:'ze',g:'dakuten',base:'se'},{h:'ぞ',k:'ゾ',r:'zo',g:'dakuten',base:'so'},
+    {h:'だ',k:'ダ',r:'da',g:'dakuten',base:'ta'},{h:'ぢ',k:'ヂ',r:'ji',g:'dakuten',base:'chi'},{h:'づ',k:'ヅ',r:'zu',g:'dakuten',base:'tsu'},
+    {h:'で',k:'デ',r:'de',g:'dakuten',base:'te'},{h:'ど',k:'ド',r:'do',g:'dakuten',base:'to'},
+    {h:'ば',k:'バ',r:'ba',g:'dakuten',base:'ha'},{h:'び',k:'ビ',r:'bi',g:'dakuten',base:'hi'},{h:'ぶ',k:'ブ',r:'bu',g:'dakuten',base:'fu'},
+    {h:'べ',k:'ベ',r:'be',g:'dakuten',base:'he'},{h:'ぼ',k:'ボ',r:'bo',g:'dakuten',base:'ho'},
+    {h:'ぱ',k:'パ',r:'pa',g:'handakuten',base:'ha'},{h:'ぴ',k:'ピ',r:'pi',g:'handakuten',base:'hi'},{h:'ぷ',k:'プ',r:'pu',g:'handakuten',base:'fu'},
+    {h:'ぺ',k:'ペ',r:'pe',g:'handakuten',base:'he'},{h:'ぽ',k:'ポ',r:'po',g:'handakuten',base:'ho'},
+    {h:'きゃ',k:'キャ',r:'kya',g:'yoon',base:'ki',yv:'ya'},{h:'きゅ',k:'キュ',r:'kyu',g:'yoon',base:'ki',yv:'yu'},{h:'きょ',k:'キョ',r:'kyo',g:'yoon',base:'ki',yv:'yo'},
+    {h:'しゃ',k:'シャ',r:'sha',g:'yoon',base:'shi',yv:'ya'},{h:'しゅ',k:'シュ',r:'shu',g:'yoon',base:'shi',yv:'yu'},{h:'しょ',k:'ショ',r:'sho',g:'yoon',base:'shi',yv:'yo'},
+    {h:'ちゃ',k:'チャ',r:'cha',g:'yoon',base:'chi',yv:'ya'},{h:'ちゅ',k:'チュ',r:'chu',g:'yoon',base:'chi',yv:'yu'},{h:'ちょ',k:'チョ',r:'cho',g:'yoon',base:'chi',yv:'yo'},
+    {h:'にゃ',k:'ニャ',r:'nya',g:'yoon',base:'ni',yv:'ya'},{h:'にゅ',k:'ニュ',r:'nyu',g:'yoon',base:'ni',yv:'yu'},{h:'にょ',k:'ニョ',r:'nyo',g:'yoon',base:'ni',yv:'yo'},
+    {h:'ひゃ',k:'ヒャ',r:'hya',g:'yoon',base:'hi',yv:'ya'},{h:'ひゅ',k:'ヒュ',r:'hyu',g:'yoon',base:'hi',yv:'yu'},{h:'ひょ',k:'ヒョ',r:'hyo',g:'yoon',base:'hi',yv:'yo'},
+    {h:'みゃ',k:'ミャ',r:'mya',g:'yoon',base:'mi',yv:'ya'},{h:'みゅ',k:'ミュ',r:'myu',g:'yoon',base:'mi',yv:'yu'},{h:'みょ',k:'ミョ',r:'myo',g:'yoon',base:'mi',yv:'yo'},
+    {h:'りゃ',k:'リャ',r:'rya',g:'yoon',base:'ri',yv:'ya'},{h:'りゅ',k:'リュ',r:'ryu',g:'yoon',base:'ri',yv:'yu'},{h:'りょ',k:'リョ',r:'ryo',g:'yoon',base:'ri',yv:'yo'},
+    {h:'ぎゃ',k:'ギャ',r:'gya',g:'yoon',base:'gi',yv:'ya'},{h:'ぎゅ',k:'ギュ',r:'gyu',g:'yoon',base:'gi',yv:'yu'},{h:'ぎょ',k:'ギョ',r:'gyo',g:'yoon',base:'gi',yv:'yo'},
+    {h:'じゃ',k:'ジャ',r:'ja',g:'yoon',base:'ji',yv:'ya'},{h:'じゅ',k:'ジュ',r:'ju',g:'yoon',base:'ji',yv:'yu'},{h:'じょ',k:'ジョ',r:'jo',g:'yoon',base:'ji',yv:'yo'},
+    {h:'びゃ',k:'ビャ',r:'bya',g:'yoon',base:'bi',yv:'ya'},{h:'びゅ',k:'ビュ',r:'byu',g:'yoon',base:'bi',yv:'yu'},{h:'びょ',k:'ビョ',r:'byo',g:'yoon',base:'bi',yv:'yo'},
+    {h:'ぴゃ',k:'ピャ',r:'pya',g:'yoon',base:'pi',yv:'ya'},{h:'ぴゅ',k:'ピュ',r:'pyu',g:'yoon',base:'pi',yv:'yu'},{h:'ぴょ',k:'ピョ',r:'pyo',g:'yoon',base:'pi',yv:'yo'}
   ];
+
+  // ---------- Mnemonics (basic 46, hiragana + katakana) ----------
+  const MNEMO_H = {
+    'あ':"Trois traits qui s'enroulent puis s'ouvrent, comme un « a » d'imprimerie qui s'envole.",
+    'い':"Deux petits traits verticaux côte à côte, comme les deux bâtons du « i ».",
+    'う':"Un toit avec une vague qui roule dessous, comme un « u » de houle.",
+    'え':"Ressemble à un genou plié qui forme un « e » anguleux.",
+    'お':"Une boucle avec une antenne qui dépasse, comme un « o » avec un ruban.",
+    'か':"Une faucille avec une petite pointe détachée : on « ka »sse du bois.",
+    'き':"Ressemble à une clé (« key » = ki) avec ses dents.",
+    'く':"Un simple angle ouvert comme une bouche qui dit « ku ».",
+    'け':"Comme か mais avec une jambe qui se détache : le vent « ké »-nya.",
+    'こ':"Deux traits horizontaux empilés, comme une corde enroulée « ko »-lée.",
+    'さ':"Ressemble à un poisson qui saute hors de l'eau, comme un « sa »umon.",
+    'し':"Un simple crochet qui glisse, comme un « shi » qui descend en ski.",
+    'す':"Une spirale qui se resserre, comme un escargot qui fait « su »isse.",
+    'せ':"Une chaise avec un dossier et une assise, un « se »-siège.",
+    'そ':"Un zigzag comme un fil de couture, « so »n aiguille va et vient.",
+    'た':"Une croix sur un poteau, comme une « ta »-our (tour) plantée.",
+    'ち':"Une petite faux courbée qui coupe, comme un « chi »ffre 5 penché.",
+    'つ':"Une vague qui déferle, comme un « tsu »nami miniature.",
+    'て':"Un bras replié qui pointe, comme une antenne de « té »lé.",
+    'と':"Un crochet avec une petite branche, comme une porte (« to »r en anglais).",
+    'な':"Un nœud fait à la va-vite, comme un lacet « na »-tté.",
+    'に':"Deux poteaux plantés côte à côte, comme un genou (« knee » = ni).",
+    'ぬ':"Une boucle emmêlée comme un paquet de nouilles (« nu »-illes).",
+    'ね':"Un chat endormi dont la queue s'enroule, un chat « ne »ko.",
+    'の':"Un simple tourbillon fermé, comme le signe « non » (« no »).",
+    'は':"Une porte à deux battants, comme quelqu'un qui rit « ha ha ».",
+    'ひ':"Un sourire qui remonte sur le côté, un grand « hi » joyeux.",
+    'ふ':"Deux bosses qui rappellent la silhouette du mont Fu-ji.",
+    'へ':"Un simple accent circonflexe, comme un petit chapeau pointu « he ».",
+    'ほ':"Comme は avec un trait de plus, le Père Noël dit « ho ho ho ».",
+    'ま':"Une boucle serrée dans les bras, comme une « ma »man qui berce.",
+    'み':"Un trait qui s'enroule en spirale, comme un « 3 » cursif « mi ».",
+    'む':"Deux petites cornes au bout du trait, une vache qui fait « mu » (meuh).",
+    'め':"Un trait qui louche sur lui-même, comme un « me » (œil) qui cligne.",
+    'も':"Une croix avec un long crochet, comme un hameçon « mo »-uche.",
+    'や':"Une fronde tendue prête à tirer, on dit « ya ! » en visant.",
+    'ゆ':"Un hameçon avec un poisson accroché, ça se balance comme un « yu »-yo.",
+    'よ':"Un porte-manteau à deux crochets, on salue d'un « yo ! ».",
+    'ら':"Une jambe qui bondit, comme un lapin (« rabbit » = ra).",
+    'り':"Deux baguettes fines côte à côte, pour manger du « ri »z.",
+    'る':"Une boucle fermée qui tourne, comme une petite « ru »-oue.",
+    'れ':"Une silhouette penchée en avant, comme une « ré »vérence.",
+    'ろ':"Un carré ouvert sur un côté, comme une « ro »ute en lacet.",
+    'わ':"Un tourbillon avec une petite queue, comme une vague qui fait « wa ! ».",
+    'を':"Une forme plus complexe (particule uniquement) : on la croise peu, « wo » comme un écho de お.",
+    'ん':"Le plus simple de tous : une seule courbe posée, le point final « n »."
+  };
+  const MNEMO_K = {
+    'ア':"Un toit incliné avec un trait qui s'envole, comme un « A » penché.",
+    'イ':"Deux traits qui tombent comme des gouttes de pluie, « i »-pluie.",
+    'ウ':"Un toit pointu au-dessus d'un crochet, comme un capot de voiture « u ».",
+    'エ':"Ressemble à la lettre romaine « E » simplifiée à trois traits.",
+    'オ':"Un tronc avec une branche qui part sur le côté, un « o »rme.",
+    'カ':"Un angle net et tranchant, une faucille anguleuse pour « ka »sser du bois.",
+    'キ':"Une clé stylisée avec ses dents bien droites, « ki » comme « key ».",
+    'ク':"Un angle aigu grand ouvert, comme un bec qui dit « ku ».",
+    'ケ':"Un poteau anguleux avec une petite branche cassée « ke ».",
+    'コ':"Un crochet carré en forme de « C », une corde pliée « ko »-urte.",
+    'サ':"Un trident anguleux, comme une fourche pour « sa »isir.",
+    'シ':"Trois petits traits obliques qui tombent, presque horizontaux (≠ ツ, plus verticale).",
+    'ス':"Un trait qui glisse en biais, comme un « su »r-ski qui dévale.",
+    'セ':"Une lame courbée, comme un sabre « se »-couant l'air.",
+    'ソ':"Deux traits obliques qui tombent, presque verticaux (≠ ン, plus horizontale).",
+    'タ':"Une croix surmontée d'un toit, comme une « ta »-our plantée.",
+    'チ':"Ressemble à un « 7 » posé sur une base, un « chi »ffre penché.",
+    'ツ':"Trois traits verticaux courts comme des vaguelettes, « tsu »-nami miniature (≠ シ, plus horizontale).",
+    'テ':"Une antenne dressée sur un toit, l'antenne de « té »lé.",
+    'ト':"Deux traits simples, comme une porte entrouverte (« to »r = porte).",
+    'ナ':"Une croix simple à deux traits, comme le nœud d'un lacet « na »-tté.",
+    'ニ':"Deux traits horizontaux empilés, comme le kanji du chiffre deux, « ni ».",
+    'ヌ':"Un trait qui s'enroule sur lui-même, des nouilles (« nu »-illes) emmêlées.",
+    'ネ':"Un chat à l'affût, la queue relevée, un chat « ne »ko.",
+    'ノ':"Un simple trait qui barre, comme un « non » (« no ») raturé.",
+    'ハ':"Deux jambes bien écartées, comme quelqu'un qui rit « ha ha ».",
+    'ヒ':"Un profil qui sourit largement, un grand « hi » joyeux.",
+    'フ':"Une faucille courbée qui rappelle la silhouette du mont Fu-ji.",
+    'ヘ':"Un simple accent circonflexe, un petit chapeau pointu « he ».",
+    'ホ':"Comme ハ avec un poteau planté au centre, « ho ho ho » le Père Noël.",
+    'マ':"Un crochet surmonté d'un toit, comme une « ma »man qui veille.",
+    'ミ':"Trois petits traits obliques empilés, comme les notes do-ré-« mi ».",
+    'ム':"Deux traits qui forment des cornes, une vache qui fait « mu » (meuh).",
+    'メ':"Une croix penchée, comme un « me » (œil) qui cligne de travers.",
+    'モ':"Un porte-manteau à trois branches, pour suspendre son « mo »-nteau.",
+    'ヤ':"Une fronde relevée et anguleuse, on crie « ya ! » en tirant.",
+    'ユ':"Un crochet qui pêche, un hameçon qui remonte, « yu »-yo qui balance.",
+    'ヨ':"Trois traits empilés comme un porte-revues, on salue d'un « yo ! ».",
+    'ラ':"Un crochet avec une jambe tendue, la patte d'un lapin (« ra »bbit).",
+    'リ':"Deux traits verticaux fins, deux baguettes pour manger du « ri »z.",
+    'ル':"Une boucle avec une queue qui descend, une petite « ru »-oue.",
+    'レ':"Un trait courbé qui s'incline, comme une « ré »vérence.",
+    'ロ':"Un carré fermé de tous les côtés, une « ro »ute qui boucle.",
+    'ワ':"Une forme en « 7 » avec une petite vague, un tourbillon qui fait « wa ! ».",
+    'ヲ':"Une forme rare (particule uniquement), à rapprocher de son cousin hiragana を, « wo ».",
+    'ン':"Deux petits traits obliques presque horizontaux (≠ ソ, plus verticale)."
+  };
+
+  function findBaseGlyph(romajiBase, type){
+    const item = KANA.find(k => k.r === romajiBase && (k.g === 'basic' || k.g === 'dakuten' || k.g === 'handakuten'));
+    if(!item) return null;
+    return type === 'hiragana' ? item.h : item.k;
+  }
+
+  function buildMemo(sourceItem, type){
+    if(sourceItem.g === 'basic'){
+      return type === 'hiragana' ? MNEMO_H[sourceItem.h] : MNEMO_K[sourceItem.k];
+    }
+    if(sourceItem.g === 'dakuten' || sourceItem.g === 'handakuten'){
+      const baseGlyph = findBaseGlyph(sourceItem.base, type);
+      const mark = sourceItem.g === 'dakuten' ? '゛ (dakuten)' : '゜ (handakuten)';
+      return 'Dérivé de ' + baseGlyph + ' (' + sourceItem.base + ') + ' + mark + ', qui rend le son « ' + sourceItem.r + ' ».';
+    }
+    if(sourceItem.g === 'yoon'){
+      const baseGlyph = findBaseGlyph(sourceItem.base, type);
+      const yGlyph = type === 'hiragana'
+        ? {ya:'ゃ', yu:'ゅ', yo:'ょ'}[sourceItem.yv]
+        : {ya:'ャ', yu:'ュ', yo:'ョ'}[sourceItem.yv];
+      return 'Combinaison de ' + baseGlyph + ' (' + sourceItem.base + ') + petit ' + yGlyph + ', prononcés comme une seule syllabe « ' + sourceItem.r + ' ».';
+    }
+    return '';
+  }
 
   // ---------- State ----------
   let chosenSet = null; // 'hiragana' | 'katakana' | 'both'
@@ -411,10 +546,10 @@
     pool = [];
     filtered.forEach(item => {
       if(chosenSet === 'hiragana' || chosenSet === 'both'){
-        pool.push({char:item.h, romaji:item.r, type:'hiragana'});
+        pool.push({char:item.h, romaji:item.r, type:'hiragana', memo:buildMemo(item,'hiragana')});
       }
       if(chosenSet === 'katakana' || chosenSet === 'both'){
-        pool.push({char:item.k, romaji:item.r, type:'katakana'});
+        pool.push({char:item.k, romaji:item.r, type:'katakana', memo:buildMemo(item,'katakana')});
       }
     });
     recentHistory = [];
@@ -478,7 +613,10 @@
       stampMarkEl.classList.add('wrong');
       stampMarkEl.textContent = '✕';
       inputEl.disabled = true;
-      feedbackEl.innerHTML = 'Réponse&nbsp;: <b>' + current.romaji + '</b><br><button class="continue-btn" id="continue-btn">Continuer →</button>';
+      feedbackEl.innerHTML =
+        'Réponse&nbsp;: <b>' + current.romaji + '</b>' +
+        '<div class="memo"><span class="memo-label">Astuce</span>' + current.memo + '</div>' +
+        '<button class="continue-btn" id="continue-btn">Continuer →</button>';
       document.getElementById('continue-btn').addEventListener('click', pickNext);
     }
     requestAnimationFrame(() => stampMarkEl.classList.add('show'));
